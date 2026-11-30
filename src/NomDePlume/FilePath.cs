@@ -1,11 +1,10 @@
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 
 namespace NomDePlume;
 
-public readonly record struct FilePath : ISpanParsable<FilePath>
+public readonly record struct FilePath : IParsable<FilePath>
 {
-    public string Value { get; }
+    private string Value { get; }
 
     public FilePath(string path)
     {
@@ -17,6 +16,8 @@ public readonly record struct FilePath : ISpanParsable<FilePath>
         Value = result;
     }
 
+    // ReSharper disable once UnusedParameter.Local
+    // Reason: Different parameters required for overload
     private FilePath(string normalizedPath, bool skipValidation) => Value = normalizedPath;
 
     public string FileName => Path.GetFileName(Value);
@@ -29,7 +30,7 @@ public readonly record struct FilePath : ISpanParsable<FilePath>
 
     public static FilePath Parse(string s, IFormatProvider? provider)
     {
-        ArgumentNullException.ThrowIfNull(s, nameof(s));
+        ArgumentException.ThrowIfNullOrWhiteSpace(s);
 
         return TryParse(s, provider, out var result) ? result : throw new FormatException($"Invalid file path: {s}");
     }
@@ -45,12 +46,7 @@ public readonly record struct FilePath : ISpanParsable<FilePath>
         return false;
     }
 
-    public static FilePath Parse(ReadOnlySpan<char> s, IFormatProvider? provider) => Parse(s.ToString(), provider);
-
-    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, out FilePath result)
-        => TryParse(s.ToString(), provider, out result);
-
-    public static bool TryNormalize([NotNullWhen(true)] string? path, [NotNullWhen(true)] out string? normalizedPath)
+    private static bool TryNormalize([NotNullWhen(true)] string? path, [NotNullWhen(true)] out string? normalizedPath)
     {
         if (string.IsNullOrWhiteSpace(path))
         {
