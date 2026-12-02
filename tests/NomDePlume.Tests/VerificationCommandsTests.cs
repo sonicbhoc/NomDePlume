@@ -1,4 +1,4 @@
-namespace TUnit.Generated;
+namespace NomDePlume.Tests;
 
 public class VerificationCommandsTests
 {
