@@ -35,9 +35,9 @@ Task("Build")
     .Does(() => Information("Building the Nom de Plume Tool..."))
     .Does(() => DotNetBuild(projectPath, new DotNetBuildSettings
     {
-        Configuration =  configuration,
+        Configuration = configuration,
         NoRestore = true,
-        
+
     }));
 
 Task("Test")
@@ -47,7 +47,7 @@ Task("Test")
     .Does(() => DotNetBuild(testProjectPath))
     .Does(() => DotNetTest(testProjectPath, new DotNetTestSettings
     {
-        Configuration =  configuration,
+        Configuration = configuration,
         NoBuild = true
     }));
 
