@@ -1,12 +1,16 @@
 using System.Runtime.CompilerServices;
+using System.Runtime.Versioning;
 
 namespace NomDePlume.Registry;
 
+[SupportedOSPlatform("windows")]
 public readonly record struct CurrentUserScope;
 
+[SupportedOSPlatform("windows")]
 public readonly record struct MultipleUserScopes(IEnumerable<string> Users);
 
 [Union]
+[SupportedOSPlatform("windows")]
 public readonly struct UserScope : IUnion
 {
     private enum UserScopeType
@@ -14,7 +18,7 @@ public readonly struct UserScope : IUnion
         CurrentUser,
         MultipleUser
     }
-    
+
     private readonly CurrentUserScope _currentUserScope;
     private readonly MultipleUserScopes _multipleUserScopes;
     private readonly UserScopeType _valueScope;
@@ -25,7 +29,7 @@ public readonly struct UserScope : IUnion
         UserScopeType.MultipleUser => _multipleUserScopes,
         _ => throw new InvalidOperationException("Unknown value scope")
     };
-    
+
     public UserScope(CurrentUserScope userScope)
     {
         _currentUserScope = userScope;
@@ -54,9 +58,11 @@ public readonly struct UserScope : IUnion
     }
 }
 
+[SupportedOSPlatform("windows")]
 public readonly record struct MachineScope;
 
 [Union]
+[SupportedOSPlatform("windows")]
 public readonly struct RegistryScope : IUnion
 {
     private enum RegistryScopeType
@@ -64,7 +70,7 @@ public readonly struct RegistryScope : IUnion
         Machine,
         User
     }
-    
+
     private readonly RegistryScopeType _valueScope;
     private readonly UserScope _userScope;
     private readonly MachineScope _machineScope;
@@ -75,7 +81,7 @@ public readonly struct RegistryScope : IUnion
         RegistryScopeType.User => _userScope,
         _ => throw new ArgumentOutOfRangeException(nameof(_valueScope), _valueScope, "Unknown registry scope")
     };
-    
+
     public RegistryScope(MachineScope machineScope)
     {
         _valueScope = RegistryScopeType.Machine;
@@ -87,7 +93,7 @@ public readonly struct RegistryScope : IUnion
         _valueScope = RegistryScopeType.User;
         _userScope = userScope;
     }
-    
+
     public bool HasValue => true;
 
     public bool TryGetValue(out MachineScope value)

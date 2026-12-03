@@ -1,4 +1,5 @@
 using System.Runtime.CompilerServices;
+using System.Runtime.Versioning;
 
 namespace NomDePlume.Verification;
 
@@ -27,7 +28,8 @@ public readonly record struct AssemblyIdentifier
         _type = AssemblyIdentifierType.FilePath;
         _assemblyPath = assemblyPath;
     }
-    
+
+    [SupportedOSPlatform("windows")]
     public AssemblyIdentifier(AssemblySkipVerificationIdentifier skipId)
     {
         _type = AssemblyIdentifierType.SkipIdentifier;

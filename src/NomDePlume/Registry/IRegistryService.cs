@@ -5,5 +5,5 @@ namespace NomDePlume.Registry;
 [SupportedOSPlatform("windows")]
 public interface IRegistryService
 {
-    
+
 }
